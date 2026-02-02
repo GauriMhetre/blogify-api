@@ -1,15 +1,22 @@
 const express = require('express');
 const app = express();
-const PORT = 3000;
 
+// Middleware
+app.use(express.json());
+
+// Import router
 const postRouter = require('./routes/posts.routes');
 
-app.get('/', (req, res) => {
-  res.send('Welcome to the Blogify API!');
-});
-
+// Mount router
 app.use('/api/v1/posts', postRouter);
 
+// Error handling
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: 'Something went wrong!' });
+});
+
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
