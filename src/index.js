@@ -1,15 +1,16 @@
-// Main application entry point
 const express = require('express');
-
 const app = express();
 
 // Middleware
 app.use(express.json());
 
-// Routes
-app.use('/api', require('./routes'));
+// Import router
+const postRouter = require('./routes/posts.routes');
 
-// Error handling middleware
+// Mount router
+app.use('/api/v1/posts', postRouter);
+
+// Error handling
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ error: 'Something went wrong!' });
@@ -17,7 +18,5 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`Server running on http://localhost:${PORT}`);
 });
-
-module.exports = app;
